@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireless Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%232a78d6'/%3E%3Cpath d='M5 11a10 10 0 0 1 14 0M8 14a6 6 0 0 1 8 0' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='17.5' r='1.6' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+<header>
+  <h1><span class="logo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 10a13 13 0 0 1 18 0M6.5 13.5a8 8 0 0 1 11 0M10 17a3 3 0 0 1 4 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></span>Wireless <span class="chip-ctrl" id="ctrl-name"></span></h1>
+  <nav class="tabs">
+    <button data-view="overview" class="active">Overview</button>
+    <button data-view="clients">Clients</button>
+    <button data-view="journey">Journey</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="live" id="live"><span class="dot"></span><span id="live-text">connecting…</span></div>
+  <button class="icon-btn" id="theme" title="Toggle theme">◐</button>
+</header>
+<main>
+  <section class="view active" id="view-overview"></section>
+  <section class="view" id="view-clients"></section>
+  <section class="view" id="view-journey"></section>
+</main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer"></aside>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

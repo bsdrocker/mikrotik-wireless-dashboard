@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard-mock",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--port", "8080", "--reload"],
+      "env": { "MT_MOCK": "1", "MT_DB_PATH": "data/mock.db", "MT_POLL_INTERVAL": "3", "MT_SAMPLE_INTERVAL": "6" },
+      "port": 8080
+    }
+  ]
+}

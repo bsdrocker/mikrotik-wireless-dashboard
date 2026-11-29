@@ -1,0 +1,32 @@
+# Service block for an existing compose file that already defines the `container_net` macvlan network.
+# Layout on the host:
+#   /opt/appdata/wifi-dashboard/src    this repository (git clone or rsync)
+#   /opt/appdata/wifi-dashboard/.env   copied from .env.example, filled in (chmod 600)
+#   /opt/appdata/wifi-dashboard/data   owned by uid 1000; holds wifi.db and optional names.json
+services:
+  wifi-dashboard:
+    build: /opt/appdata/wifi-dashboard/src
+    image: wifi-dashboard:local
+    container_name: wifi-dashboard
+    env_file:
+      - /opt/appdata/wifi-dashboard/.env
+    environment:
+      - TZ=America/Denver            # must match the routers' clock: log timestamps are parsed as local time
+      - MT_DB_PATH=/data/wifi.db
+      - MT_NAMES_FILE=/data/names.json
+    volumes:
+      - /opt/appdata/wifi-dashboard/data:/data
+    # dns:                           # uncomment if the container cannot resolve *.salemhaven.internal
+    #   - 192.168.34.9
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    sysctls:
+      # container_net has enable_ipv6; keep this IPv4-only and reach it through nginx-proxy-manager.
+      - net.ipv6.conf.all.disable_ipv6=1
+    networks:
+      container_net:
+        ipv4_address: 192.168.34.72
